@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENTROX AI</title>
+<style>
+:root{color-scheme:dark;--red:#ef3038;--bg:#090909;--panel:#141414;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px/1.5 Arial,sans-serif;min-height:100vh;display:flex}
+aside{width:250px;background:#101010;border-right:1px solid #292929;padding:22px;display:flex;flex-direction:column;gap:18px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}.logo span{color:var(--red)}
+.new{border:1px solid #5c2023;background:#1c1011;color:white;border-radius:10px;padding:12px;text-align:left;cursor:pointer}
+.note{color:var(--muted);font-size:12px;margin-top:auto}
+main{flex:1;display:flex;flex-direction:column;min-width:0}.top{padding:20px 28px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.tag{border:1px solid #64272b;color:#ff858a;border-radius:20px;padding:5px 10px;font-size:12px}
+.content{width:min(850px,92%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:35px 0 20px}
+.welcome{text-align:center;margin:auto auto 28px}.orb{width:62px;height:62px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(135deg,#f13a42,#5e1117);display:grid;place-items:center;font-size:30px;font-weight:bold;box-shadow:0 0 35px #ef303833}
+h1{font-size:34px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
+.chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}.chips button{background:#171717;color:#ddd;border:1px solid #333;border-radius:20px;padding:9px 13px;cursor:pointer}
+#chat{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}.msg{padding:13px 16px;border-radius:14px;max-width:85%;white-space:pre-wrap}.user{align-self:flex-end;background:#5b171c}.bot{align-self:flex-start;background:#191919;border:1px solid #303030}
+.composer{border:1px solid #383838;background:#151515;border-radius:16px;padding:10px;display:flex;gap:10px;box-shadow:0 10px 40px #0008}
+textarea{resize:none;flex:1;background:transparent;border:0;outline:0;color:white;padding:10px;font:inherit;min-height:44px;max-height:130px}
+.send{background:var(--red);color:white;border:0;border-radius:11px;padding:0 18px;font-weight:bold;cursor:pointer}.send:hover{background:#ff4c54}
+.foot{text-align:center;color:#777;font-size:11px;margin-top:10px}
+@media(max-width:650px){aside{display:none}.content{padding-top:25px}h1{font-size:28px}.top{padding:16px}}
+</style>
+</head>
+<body>
+<aside><div class="logo">ZENTROX<span> AI</span></div><button class="new" onclick="clearChat()">＋ Nuevo chat</button><div style="color:#888;font-size:13px">Tu espacio de inteligencia artificial</div><div class="note">Versión de demostración<br>Creado para ZENTROX</div></aside>
+<main><header class="top"><strong>ZENTROX AI</strong><span class="tag">● DEMO</span></header>
+<section class="content">
+<div id="welcome" class="welcome"><div class="orb">Z</div><h1>¿En qué puedo ayudarte?</h1><p>Pregunta, aprende, crea y desarrolla tus ideas.</p><div class="chips"><button onclick="quick('Dame ideas para mi servidor de Minecraft')">🎮 Ideas para Minecraft</button><button onclick="quick('Ayúdame a crear una página web')">💻 Crear una web</button><button onclick="quick('Explícame qué es la inteligencia artificial')">🤖 Aprender sobre IA</button></div></div>
+<div id="chat"></div>
+<div class="composer"><textarea id="prompt" placeholder="Escribe tu mensaje a ZENTROX AI..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea><button class="send" onclick="send()">Enviar ↑</button></div><div class="foot">Esta versión es una demo: las respuestas son de muestra y no provienen de un modelo de IA conectado.</div>
+</section></main>
+<script>
+const chat=document.getElementById('chat'),welcome=document.getElementById('welcome'),input=document.getElementById('prompt');
+function add(text,who){let d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+function quick(t){input.value=t;send()}
+function send(){let t=input.value.trim();if(!t)return;welcome.style.display='none';add(t,'user');input.value='';let low=t.toLowerCase();let reply='¡Buena idea! Puedo ayudarte a organizarla paso a paso. Esta versión de ZENTROX AI todavía es una demostración; para generar respuestas inteligentes reales hay que conectarla de forma segura a un servicio de IA.';if(low.includes('minecraft')||low.includes('server')||low.includes('servidor'))reply='¡Vamos con Minecraft! Para LegendCraft puedes trabajar en rangos, modalidades, eventos, una tienda y un sistema de bienvenida. Dime qué parte quieres preparar primero. (Respuesta de demostración)';else if(low.includes('web')||low.includes('página')||low.includes('pagina'))reply='Para crear una web podemos empezar con el diseño, las secciones y sus funciones. Después podemos publicarla con un servicio de alojamiento. (Respuesta de demostración)';else if(low.includes('hola'))reply='¡Hola! Soy ZENTROX AI, la demo de tu proyecto. ¿Qué te gustaría crear hoy?';setTimeout(()=>add(reply,'bot'),350)}
+function clearChat(){chat.innerHTML='';welcome.style.display='block';input.value='';}
+</script>
+</body></html>
